@@ -1,0 +1,58 @@
+.education {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.education h2 {
+  margin: 0 0 12px;
+  color: #222;
+}
+
+.education > div {
+  border-left: 3px solid #4a90e2;
+  padding: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.education p {
+  margin: 2px 0;
+  color: #444;
+}
+
+.education form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+  margin-top: 10px;
+}
+
+.education input {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.education input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.education button {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.education button:hover {
+  background: #357ab8;
+}

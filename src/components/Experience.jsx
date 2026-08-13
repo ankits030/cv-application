@@ -1,85 +1,40 @@
-import { useState } from "react";
+import { useState } from 'react';
+import '../styles/Experience.css';
+function Experience(){
+    const [entries, setEntries]=useState([]);
+    const [FormData, setFormData]=useState({job: '', position:'', date:''});
+    const [isEditing, setisEditing]=useState(false);
 
-function Experience() {
-  const [exp, setExp] = useState({
-    company: "",
-    position: "",
-    responsibilities: "",
-    from: "",
-    to: ""
-  });
-
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setExp({ ...exp, [name]: value });
-  }
-
-  function handleSubmit(e) {
+    function handleChange(e){
+        const{name,value}=e.target;
+        setFormData((prev)=>({...prev, [name]:value}));
+    }
+  function handleSubmit(e){
     e.preventDefault();
-    setSubmitted(true);
-  }
+    setEntries((prev)=>[...prev,FormData]);
+    setFormData({job:'',position:'',date:''});
+    setisEditing(false);
 
-  function handleEdit() {
-    setSubmitted(false);
   }
-
-  if (submitted) {
-    return (
-      <div>
+  return(
+    <div className="experience">
         <h2>Experience</h2>
-        <p>Company: {exp.company}</p>
-        <p>Position: {exp.position}</p>
-        <p>Responsibilities: {exp.responsibilities}</p>
-        <p>{exp.from} - {exp.to}</p>
-        <button onClick={handleEdit}>Edit</button>
-      </div>
-    );
-  }
-
-  return (
-    <form onSubmit={handleSubmit}>
-      <h2>Experience</h2>
-
-      <input
-        name="company"
-        placeholder="Company Name"
-        value={exp.company}
-        onChange={handleChange}
-      />
-
-      <input
-        name="position"
-        placeholder="Position Title"
-        value={exp.position}
-        onChange={handleChange}
-      />
-
-      <textarea
-        name="responsibilities"
-        placeholder="Main Responsibilities"
-        value={exp.responsibilities}
-        onChange={handleChange}
-      />
-
-      <input
-        name="from"
-        placeholder="From"
-        value={exp.from}
-        onChange={handleChange}
-      />
-
-      <input
-        name="to"
-        placeholder="Until"
-        value={exp.to}
-        onChange={handleChange}
-      />
-
-      <button type="submit">Submit</button>
-    </form>
+        {entries.map((entry, index)=> (
+            <div key={index}>
+                <p><b>{entry.job}</b>- {entry.position}</p>
+                <p>{entry.date}</p>
+            </div>
+        ))}
+     {isEditing ? (
+        <form onSubmit={handleSubmit}>
+        <input name="job" placeholder="job" value={FormData.job} onChange={handleChange} />
+        <input name="position" placeholder="Your position" value={FormData.position} onChange={handleChange} />
+<input name="date" placeholder="date of study" value={FormData.date} onChange={handleChange} />
+       <button type="submit">add</button> </form>
+     ):(
+        <button onClick={()=>setisEditing(true)}>Add Experience</button>
+     )}   
+    </div>
   );
 }
-
-export default Experience;
+export default Experience

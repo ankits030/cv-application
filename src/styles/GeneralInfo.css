@@ -1,0 +1,47 @@
+.general-info {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.general-info h2 {
+  margin: 0 0 8px;
+  color: #222;
+}
+
+.general-info p {
+  margin: 4px 0;
+  color: #555;
+}
+
+.general-info input {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.general-info input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.general-info button {
+  padding: 8px 16px;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.general-info button:hover {
+  background: #357ab8;
+}

@@ -1,71 +1,40 @@
-import { useState } from "react";
+import { useState } from 'react';
+import '../styles/Education.css';
+function Education(){
+    const [entries, setEntries]=useState([]);
+    const [FormData, setFormData]=useState({school: '', title:'', date:''});
+    const [isEditing, setisEditing]=useState(false);
 
-function Education() {
-  const [education, setEducation] = useState({
-    school: "",
-    study: "",
-    date: ""
-  });
-
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setEducation({ ...education, [name]: value });
-  }
-
-  function handleSubmit(e) {
+    function handleChange(e){
+        const{name,value}=e.target;
+        setFormData((prev)=>({...prev, [name]:value}));
+    }
+  function handleSubmit(e){
     e.preventDefault();
-    setSubmitted(true);
-  }
+    setEntries((prev)=>[...prev,FormData]);
+    setFormData({school:'',title:'',date:''});
+    setisEditing(false);
 
-  function handleEdit() {
-    setSubmitted(false);
   }
-
-  if (submitted) {
-    return (
-      <div>
+  return(
+    <div className="education">
         <h2>Education</h2>
-        <p>School: {education.school}</p>
-        <p>Study: {education.study}</p>
-        <p>Date: {education.date}</p>
-        <button onClick={handleEdit}>Edit</button>
-      </div>
-    );
-  }
-
-  return (
-    <form onSubmit={handleSubmit}>
-      <h2>Education</h2>
-
-      <input
-        type="text"
-        name="school"
-        placeholder="School Name"
-        value={education.school}
-        onChange={handleChange}
-      />
-
-      <input
-        type="text"
-        name="study"
-        placeholder="Title of Study"
-        value={education.study}
-        onChange={handleChange}
-      />
-
-      <input
-        type="text"
-        name="date"
-        placeholder="Date of Study"
-        value={education.date}
-        onChange={handleChange}
-      />
-
-      <button type="submit">Submit</button>
-    </form>
+        {entries.map((entry, index)=> (
+            <div key={index}>
+                <p><b>{entry.school}</b>- {entry.title}</p>
+                <p>{entry.date}</p>
+            </div>
+        ))}
+     {isEditing ? (
+        <form onSubmit={handleSubmit}>
+        <input name="school" placeholder="school" value={FormData.school} onChange={handleChange} />
+        <input name="title" placeholder="title of study" value={FormData.title} onChange={handleChange} />
+<input name="date" placeholder="date of study" value={FormData.date} onChange={handleChange} />
+       <button type="submit">add</button> </form>
+     ):(
+        <button onClick={()=>setisEditing(true)}>Add education</button>
+     )}   
+    </div>
   );
 }
-
-export default Education;
+export default Education

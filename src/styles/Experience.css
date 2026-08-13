@@ -1,0 +1,58 @@
+.experience {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.experience h2 {
+  margin: 0 0 12px;
+  color: #222;
+}
+
+.experience > div {
+  border-left: 3px solid #e29e4a;
+  padding: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.experience p {
+  margin: 2px 0;
+  color: #444;
+}
+
+.experience form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+  margin-top: 10px;
+}
+
+.experience input {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.experience input:focus {
+  outline: none;
+  border-color: #e29e4a;
+}
+
+.experience button {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background: #e29e4a;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.experience button:hover {
+  background: #c9853a;
+}
